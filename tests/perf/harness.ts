@@ -71,13 +71,17 @@ function adminClient(): SupabaseClient {
 
 // ── Setup: create 11 perf test users ─────────────────────────────────────────
 
+// Random per run: test passwords must never be hard-coded (this repo is public).
+// Nothing signs in as these users, so the password never needs to be known.
+const PERF_PW = `${globalThis.crypto.randomUUID()}Aa1!`;
+
 async function setup(supabase: SupabaseClient): Promise<PerfState> {
   console.log('── Setup: creating perf test users ──────────────────────────────');
 
   // Coach
   const { data: coachData, error: coachErr } = await supabase.auth.admin.createUser({
     email:            PERF_COACH_EMAIL,
-    password:         'perf-test-pw-123!',
+    password:         PERF_PW,
     email_confirm:    true,
     user_metadata:    { role: 'coach', display_name: 'Perf Coach' },
   });
@@ -112,7 +116,7 @@ async function setup(supabase: SupabaseClient): Promise<PerfState> {
     const email = `${PERF_ATHLETE_PREFIX}${i}@perf.sporeus.dev`;
     const { data: athData, error: athErr } = await supabase.auth.admin.createUser({
       email,
-      password:      'perf-test-pw-123!',
+      password:      PERF_PW,
       email_confirm: true,
       user_metadata: { role: 'athlete', display_name: `Perf Athlete ${i}` },
     });

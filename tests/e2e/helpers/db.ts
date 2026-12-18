@@ -31,6 +31,11 @@ export interface CreatedUser {
   password: string
 }
 
+/** Random per call: test passwords must never be hard-coded (this repo is public). */
+export function randomTestPassword(): string {
+  return `${globalThis.crypto.randomUUID()}Aa1!`
+}
+
 /**
  * Create a confirmed test user via admin API.
  * email_confirm: true skips the email verification step.
@@ -40,7 +45,7 @@ export async function createTestUser(
   overrides: { email?: string; password?: string; tier?: 'free' | 'coach' | 'club' } = {},
 ): Promise<CreatedUser> {
   const email    = overrides.email    ?? testEmail(role)
-  const password = overrides.password ?? 'E2eTestPass!2026'
+  const password = overrides.password ?? randomTestPassword()
 
   const { data, error } = await admin().auth.admin.createUser({
     email,

@@ -2,6 +2,18 @@
 
 All notable changes. Each entry notes what it DEPENDS ON (do not remove).
 
+## Unreleased — 2026-12-18 — Removed hard-coded test passwords (public repo)
+
+- The RLS pentest personas, E2E helpers/signup spec and perf harness created real
+  Supabase users with fixed passwords committed to this public repo. Each now gets a
+  random password per run (`crypto.randomUUID()` + `Aa1!`), via `randomTestPassword()`
+  in `tests/e2e/helpers/db.ts`, `PERSONA_PW` and `PERF_PW`. Passwords already flow from
+  user creation to sign-in, so no caller needs a known value.
+- The old values stay readable in git history, so any test account still holding one
+  must be deleted or re-passworded. `AuthGate.test.jsx` keeps its value: the client is
+  mocked and never reaches a database.
+- DEPENDS ON: Node 19+ / Deno for global `crypto.randomUUID()` (CI uses both).
+
 ## v9.502.0 — 2026-08-10 — Wired the dead Strava contextual nudge + fixed a drifted signal it exposed
 
 Item #2 of `docs/ops/ux_connections_prompts_2026-08-09.md`.

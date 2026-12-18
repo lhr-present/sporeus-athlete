@@ -14,7 +14,7 @@
 import { test, expect } from '@playwright/test'
 import * as fs from 'fs'
 import * as path from 'path'
-import { admin, deleteTestUser, waitForRow } from './helpers/db.js'
+import { admin, deleteTestUser, waitForRow, randomTestPassword } from './helpers/db.js'
 import { testEmail } from '../fixtures/factories.js'
 
 const PERF_FILE = path.join(__dirname, 'perf-baseline.json')
@@ -29,7 +29,7 @@ function recordTiming(name: string, ms: number) {
 test.describe('Path 1 — signup → log session', () => {
   let createdUserId: string | null = null
   const email    = testEmail('p1')
-  const password = 'E2eTestPass!2026'
+  const password = randomTestPassword()
 
   test.afterAll(async () => {
     if (createdUserId) await deleteTestUser(createdUserId).catch(() => {})
